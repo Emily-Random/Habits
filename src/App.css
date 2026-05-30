@@ -1,0 +1,670 @@
+/* Prevent default body margin and any scrollbars in the window */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Warm palette — decoration only (main + tray surfaces) */
+:root {
+  --warm-ivory: #fffff0;
+  --warm-cream: #fffdd0;
+  --warm-lemon-chiffon: #fffacd;
+  --warm-straw-gold: #e6d690;
+  --warm-khaki-beige: #f0e68c;
+  --warm-camel: #c19a6b;
+}
+
+/* Base typography and colors for the app window */
+:root {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+
+  color: #0f0f0f;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Main + menu bar popup: white canvas with aurora accents */
+.warm-surface {
+  position: relative;
+  isolation: isolate;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(
+      ellipse 95% 70% at 50% 110%,
+      color-mix(in srgb, var(--warm-khaki-beige) 38%, transparent) 0%,
+      color-mix(in srgb, var(--warm-cream) 22%, transparent) 45%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 12% 18%,
+      color-mix(in srgb, var(--warm-lemon-chiffon) 32%, transparent) 0%,
+      color-mix(in srgb, var(--warm-ivory) 14%, transparent) 50%,
+      transparent 75%
+    );
+  overflow: hidden;
+}
+
+.warm-surface::before,
+.warm-surface::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(48px);
+}
+
+.warm-surface::before {
+  width: min(620px, 110vw);
+  height: min(440px, 85vh);
+  top: -32%;
+  left: -28%;
+  background: radial-gradient(
+    ellipse at 35% 40%,
+    color-mix(in srgb, var(--warm-lemon-chiffon) 78%, transparent) 0%,
+    color-mix(in srgb, var(--warm-cream) 62%, transparent) 32%,
+    color-mix(in srgb, var(--warm-ivory) 38%, transparent) 58%,
+    transparent 82%
+  );
+  opacity: 1;
+  animation: warm-aurora-drift-a 22s ease-in-out infinite alternate;
+}
+
+.warm-surface::after {
+  width: min(580px, 105vw);
+  height: min(400px, 80vh);
+  bottom: -36%;
+  right: -26%;
+  background: radial-gradient(
+    ellipse at 60% 55%,
+    color-mix(in srgb, var(--warm-straw-gold) 72%, transparent) 0%,
+    color-mix(in srgb, var(--warm-khaki-beige) 58%, transparent) 36%,
+    color-mix(in srgb, var(--warm-camel) 42%, transparent) 62%,
+    transparent 84%
+  );
+  opacity: 0.95;
+  animation: warm-aurora-drift-b 26s ease-in-out infinite alternate;
+}
+
+.warm-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes warm-aurora-drift-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(8%, 5%) scale(1.1);
+  }
+}
+
+@keyframes warm-aurora-drift-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-7%, -4%) scale(1.08);
+  }
+}
+
+.warm-surface .long-phase-action-button {
+  border-color: color-mix(in srgb, var(--warm-camel) 28%, #d8d0c4);
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--warm-ivory) 40%, #ffffff) 100%
+  );
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--warm-straw-gold) 12%, transparent);
+}
+
+.warm-surface .long-phase-action-button:hover {
+  background-color: color-mix(in srgb, var(--warm-cream) 35%, #ffffff);
+  border-color: color-mix(in srgb, var(--warm-camel) 45%, #c4b8a8);
+}
+
+.warm-surface .custom-snooze-input {
+  border-color: color-mix(in srgb, var(--warm-camel) 22%, #d0ccc4);
+  background-color: #ffffff;
+}
+
+.warm-surface .custom-snooze-apply--long {
+  border-color: color-mix(in srgb, var(--warm-camel) 55%, #a8845c);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--warm-straw-gold) 85%, #c9a227),
+    color-mix(in srgb, var(--warm-camel) 75%, #a67c52)
+  );
+  color: #3d2f1f;
+}
+
+.warm-surface .custom-snooze-apply--long:hover {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--warm-khaki-beige) 70%, #d4bc5a),
+    color-mix(in srgb, var(--warm-camel) 80%, #b8895e)
+  );
+}
+
+.warm-surface .custom-snooze-cancel--long {
+  border-color: color-mix(in srgb, var(--warm-camel) 20%, #d0ccc4);
+  background-image: linear-gradient(
+    180deg,
+    #ffffff,
+    color-mix(in srgb, var(--warm-lemon-chiffon) 30%, #ffffff)
+  );
+}
+
+.warm-surface .custom-snooze-cancel--long:hover {
+  background-color: color-mix(in srgb, var(--warm-cream) 40%, #ffffff);
+}
+
+/* Main + tray shell with tab bar at top */
+.app-shell {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.app-shell-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
+  border-bottom: 1px solid color-mix(in srgb, var(--warm-camel) 22%, #d0ccc4);
+  background-color: color-mix(in srgb, var(--warm-ivory) 55%, #ffffff);
+}
+
+.app-tab-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-settings-button {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-left: 1px solid color-mix(in srgb, var(--warm-camel) 22%, #d0ccc4);
+  background: transparent;
+  color: color-mix(in srgb, var(--warm-camel) 75%, #5c5348);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.app-settings-button:hover {
+  color: #0f0f0f;
+  background-color: color-mix(in srgb, var(--warm-cream) 45%, #ffffff);
+}
+
+.app-settings-icon {
+  display: block;
+}
+
+.settings-window {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.app-tab {
+  flex: 1;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: color-mix(in srgb, var(--warm-camel) 70%, #5c5348);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.app-tab:hover {
+  color: #0f0f0f;
+  background-color: color-mix(in srgb, var(--warm-cream) 45%, #ffffff);
+}
+
+.app-tab--active {
+  color: #0f0f0f;
+  border-bottom-color: color-mix(in srgb, var(--warm-camel) 75%, #a8845c);
+  background-color: #ffffff;
+}
+
+.app-shell-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.app-shell--tray .app-shell-content {
+  padding: 0.75rem;
+}
+
+.timer-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.app-shell:not(.app-shell--tray) .timer-tab {
+  gap: 2.5rem;
+}
+
+.stats-panel {
+  width: 100%;
+  max-width: 320px;
+}
+
+.app-shell--tray .stats-panel {
+  max-width: 100%;
+}
+
+.stats-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stats-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--warm-camel) 22%, #d0ccc4);
+  border-radius: 8px;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    color-mix(in srgb, var(--warm-ivory) 40%, #ffffff) 100%
+  );
+}
+
+.stats-label {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f0f0f;
+}
+
+.stats-value {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--warm-camel) 85%, #5c5348);
+}
+
+.stats-value--duration {
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+.long-phase-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.long-phase-actions--tray {
+  max-width: 100%;
+}
+
+.long-phase-action-button {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f0f0f;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.long-phase-action-button:hover {
+  background-color: #f0f0f0;
+  border-color: #999;
+}
+
+.long-phase-actions--tray .long-phase-action-button {
+  font-size: 0.75rem;
+  padding: 0.45rem 0.65rem;
+}
+
+.custom-snooze {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.custom-snooze--compact {
+  gap: 0.35rem;
+}
+
+.custom-snooze-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.custom-snooze-field-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.custom-snooze--compact .custom-snooze-field-label {
+  font-size: 0.75rem;
+}
+
+.custom-snooze-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+}
+
+.custom-snooze--compact .custom-snooze-input {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.45rem;
+}
+
+.custom-snooze-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.custom-snooze-apply,
+.custom-snooze-cancel {
+  flex: 1;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.custom-snooze--compact .custom-snooze-apply,
+.custom-snooze--compact .custom-snooze-cancel {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.5rem;
+}
+
+.custom-snooze-apply--long {
+  border: 1px solid #396cd8;
+  background-color: #396cd8;
+  color: #ffffff;
+}
+
+.custom-snooze-apply--long:hover {
+  background-color: #2f5bc0;
+}
+
+.custom-snooze-cancel--long {
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  color: #0f0f0f;
+}
+
+.custom-snooze-cancel--long:hover {
+  background-color: #f0f0f0;
+}
+
+.custom-snooze-apply--break {
+  border: 2px solid #50fa7b;
+  background-color: rgba(40, 42, 54, 0.65);
+  color: #f8f8f2;
+}
+
+.custom-snooze-apply--break:hover {
+  background-color: rgba(68, 71, 90, 0.85);
+  border-color: #8be9fd;
+  box-shadow: 0 0 12px rgba(80, 250, 123, 0.35);
+}
+
+.custom-snooze-cancel--break {
+  border: 2px solid #6272a4;
+  background-color: transparent;
+  color: #f8f8f2;
+}
+
+.custom-snooze-cancel--break:hover {
+  background-color: rgba(68, 71, 90, 0.5);
+  border-color: #8be9fd;
+}
+
+.custom-snooze--break .custom-snooze-field-label {
+  color: #ffffff;
+}
+
+.custom-snooze--break .custom-snooze-input {
+  border: 2px solid #44475a;
+  background-color: rgba(40, 42, 54, 0.85);
+  color: #f8f8f2;
+}
+
+/* Centered timer text sized to fit the app window without scrolling */
+.timer-display {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Full-screen overlay — portaled to body, covers the entire monitor in Tauri fullscreen */
+.short-phase-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a2e;
+  color: #ffffff;
+}
+
+.break-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5rem;
+}
+
+/* Larger timer text on the short-phase overlay */
+.timer-display--overlay {
+  font-size: 6rem;
+  color: #ffffff;
+}
+
+.break-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 720px;
+  padding: 0 1rem;
+}
+
+.break-action-button {
+  padding: 0.65rem 1.1rem;
+  border: 2px solid #bd93f9;
+  border-radius: 8px;
+  background-color: rgba(40, 42, 54, 0.65);
+  color: #f8f8f2;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.break-action-button:hover:not(:disabled) {
+  background-color: rgba(68, 71, 90, 0.85);
+  border-color: #ff79c6;
+  box-shadow: 0 0 12px rgba(189, 147, 249, 0.35);
+}
+
+.break-action-button:disabled {
+  opacity: 0.4;
+  border-color: #6272a4;
+  cursor: not-allowed;
+}
+
+.break-action-button--skip {
+  border-color: #ffb86c;
+}
+
+.break-action-button--skip:hover:not(:disabled) {
+  border-color: #ff5555;
+  box-shadow: 0 0 12px rgba(255, 184, 108, 0.35);
+}
+
+/* Compact menu bar popup — half the size of the dock window */
+.timer-container--tray {
+  width: 100%;
+  height: 100%;
+}
+
+.timer-display--tray {
+  font-size: 1.25rem;
+}
+
+/* Top-center break warning popup — separate from the menu bar window */
+.break-warning-container {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.break-warning-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  margin: 0;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.break-warning-close:hover {
+  opacity: 1;
+}
+
+.break-warning-text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.warm-surface)) {
+    color: #f6f6f6;
+    background-color: #2f2f2f;
+  }
+
+  .break-warning-container {
+    background-color: #533f03;
+    color: #fff3cd;
+  }
+
+  /* Long-phase main + tray keep white canvas and warm aurora in dark mode */
+  .warm-surface {
+    color: #0f0f0f;
+    background-color: #ffffff;
+  }
+
+  .warm-surface .long-phase-action-button {
+    background-color: #ffffff;
+    color: #0f0f0f;
+  }
+
+  .warm-surface .long-phase-action-button:hover {
+    background-color: color-mix(in srgb, var(--warm-cream) 35%, #ffffff);
+  }
+
+  .warm-surface .custom-snooze-input {
+    background-color: #ffffff;
+    color: #0f0f0f;
+  }
+
+  .warm-surface .custom-snooze-cancel--long {
+    background-color: #ffffff;
+    color: #0f0f0f;
+  }
+
+  .warm-surface .custom-snooze-cancel--long:hover {
+    background-color: color-mix(in srgb, var(--warm-cream) 40%, #ffffff);
+  }
+}
